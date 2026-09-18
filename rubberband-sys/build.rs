@@ -15,6 +15,15 @@ fn main() {
         println!("cargo:rustc-link-lib=framework=Accelerate");
     }
 
+    if cfg!(target_os = "macos") {
+        let min = if cfg!(target_arch = "aarch64") {
+            "11.0"
+        } else {
+            "10.13"
+        };
+        build.flag(format!("-mmacos-version-min={min}"));
+    }
+
     if cfg!(target_os = "windows") {
         build
             .define("_WIN32", None)
